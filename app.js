@@ -1,8 +1,19 @@
 // Cấu trúc: stories.json chỉ là mục lục.
 // Mỗi truyện có 1 thư mục riêng trong stories/, ví dụ stories/mua-dong-cua-ha/
 // trong đó mỗi tập là 1 file riêng: tap-1.json, tap-2.json...
-// Mỗi tập có link riêng dạng ?story=mua-dong-cua-ha&tap=1 để copy gửi cho người khác.
+// Mỗi tập có 1 trang tĩnh riêng (tap-N.html) để copy link gửi cho người khác.
 // File này chỉ đọc mục lục rồi tải file truyện / file tập khi cần.
+// QUAN TRỌNG: không bao giờ đổi thanh địa chỉ sang trang tĩnh bằng replaceState,
+// vì fetch tương đối sẽ hỏng. Thanh địa chỉ của trang đọc luôn ở thư mục gốc
+// dạng ?story=mua-dong-cua-ha&tap=1, còn link copy thì dùng trang tĩnh.
+
+// Thư mục gốc của trang (chụp 1 lần lúc tải trang, trước mọi lần đổi URL).
+var SITE_BASE = (function () {
+  var u = window.location.href.split("?")[0].split("#")[0];
+  u = u.replace(/index\.html$/, "");
+  if (u.charAt(u.length - 1) !== "/") u += "/";
+  return u;
+})();
 
 const FACEBOOK_PAGE_URL = "https://www.facebook.com/profile.php?id=61597436511767";
 
@@ -13,25 +24,22 @@ let storyCache = {};
 
 async function loadStory(storyMeta) {
   if (storyCache[storyMeta.id]) return storyCache[storyMeta.id];
-  const res = await fetch(storyMeta.file);
+  const res = await fetch(SITE_BASE + storyMeta.file);
   const full = await res.json();
   storyCache[storyMeta.id] = full;
   return full;
 }
 
 function episodeLink(storyId, episodeNumber) {
-  // Link thật của từng tập là 1 trang riêng, không phải link ?story=&tap=
-  // nên mở link này không bao giờ bị nhảy về trang ngoài nữa.
-  let dir = window.location.href.split("?")[0].split("#")[0];
-  dir = dir.replace(/index\.html$/, "");
-  if (dir.charAt(dir.length - 1) !== "/") dir += "/";
-  return dir + "stories/" + encodeURIComponent(storyId) + "/tap-" + episodeNumber + ".html";
+  // Link thật của từng tập là 1 trang tĩnh riêng, dùng để COPY/GỬI cho người khác.
+  return SITE_BASE + "stories/" + encodeURIComponent(storyId) + "/tap-" + episodeNumber + ".html";
 }
 
 function setEpisodeUrl(storyId, episodeNumber) {
+  // Thanh địa chỉ của trang đọc phải Ở LẠI thư mục gốc (?story=&tap=),
+  // không được đổi sang trang tĩnh, nếu không fetch tương đối sẽ 404.
   try {
-    const url = episodeLink(storyId, episodeNumber);
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(null, "", SITE_BASE + "?story=" + encodeURIComponent(storyId) + "&tap=" + episodeNumber);
   } catch (e) {}
 }
 
@@ -147,8 +155,7 @@ function renderReader() {
 
   document.getElementById("backBtn").addEventListener("click", function () {
     try {
-      const baseUrl = window.location.href.split("?")[0].split("#")[0];
-      window.history.replaceState(null, "", baseUrl);
+      window.history.replaceState(null, "", SITE_BASE);
     } catch (e) {}
     renderHome();
   });
@@ -202,7 +209,7 @@ async function openEpisode(storyId, episodeNumber) {
   const storyEp = currentStory.episodes.find(function (e) { return e.number === episodeNumber; });
   const epFile = (storyEp && storyEp.file) || ("stories/" + storyId + "/tap-" + episodeNumber + ".json");
   try {
-    const res = await fetch(epFile);
+    const res = await fetch(SITE_BASE + epFile);
     if (!res.ok) throw new Error("HTTP " + res.status);
     currentEpisode = await res.json();
   } catch (e) {
@@ -235,7 +242,7 @@ document.addEventListener("contextmenu", function (e) {
   if (e.target.closest && e.target.closest("#readerText")) e.preventDefault();
 });
 
-fetch("stories.json")
+fetch(SITE_BASE + "stories.json")
   .then(function (res) { return res.json(); })
   .then(function (json) {
     data = json;
