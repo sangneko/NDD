@@ -9,13 +9,15 @@ Truyện dài “Mùa Đông Của Hạ”, mỗi tối 20h30 một tập, đọ
 - `style.css` — giao diện (nền xanh đậm, chữ trắng, điểm vàng)
 - `app.js` — đọc mục lục rồi tải file truyện khi cần, không chứa nội dung truyện
 - `stories.json` — mục lục thôi: tên truyện + danh sách tập (số tập, tên tập, ngày, link Facebook), không có nội dung truyện
-- `stories/` — thư mục riêng chứa các file truyện, mỗi truyện 1 file
-  - `stories/mua-dong-cua-ha.json` — truyện “Mùa Đông Của Hạ”, trong đó các tập chia riêng từng mục, mỗi tập có `paragraphs` riêng, không gom chung 1 cục
+- `stories/` — thư mục riêng chứa các truyện, mỗi truyện 1 thư mục riêng
+  - `stories/mua-dong-cua-ha.json` — mục lục của truyện “Mùa Đông Của Hạ” (tên, mô tả, danh sách tập + link tới file từng tập)
+  - `stories/mua-dong-cua-ha/tap-1.json`, `tap-2.json`, `tap-3.json` — mỗi tập 1 file riêng, trong đó tập đó có `paragraphs` riêng, không gom chung 1 cục
+  - Mỗi tập có link riêng để copy gửi cho người khác, dạng `?story=mua-dong-cua-ha&tap=1`, nút “Copy link tập này” có sẵn trong trang đọc
 - `.nojekyll` — để GitHub Pages không bỏ qua file
 
 ## Thêm tập mới / thêm truyện mới
 
-Thêm một tập mới: mở file truyện trong `stories/`, thêm một mục mới vào cuối danh sách `episodes` của truyện đó:
+Thêm một tập mới: tạo 1 file mới trong thư mục truyện, ví dụ `stories/mua-dong-cua-ha/tap-4.json`, rồi thêm một mục mới vào cuối danh sách `episodes` trong file `stories/mua-dong-cua-ha.json` và trong `stories.json`:
 
 ```json
 {

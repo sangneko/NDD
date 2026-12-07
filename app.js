@@ -1,7 +1,8 @@
-// Cấu trúc mới: stories.json chỉ là mục lục (tên truyện + danh sách tập, không có nội dung).
-// Nội dung từng truyện nằm riêng trong thư mục stories/, mỗi truyện 1 file,
-// trong file đó các tập chia riêng từng mục, không gom chung 1 cục.
-// File này chỉ đọc mục lục rồi tải file truyện khi cần, không chứa nội dung tập truyện.
+// Cấu trúc: stories.json chỉ là mục lục.
+// Mỗi truyện có 1 thư mục riêng trong stories/, ví dụ stories/mua-dong-cua-ha/
+// trong đó mỗi tập là 1 file riêng: tap-1.json, tap-2.json...
+// Mỗi tập có link riêng dạng ?story=mua-dong-cua-ha&tap=1 để copy gửi cho người khác.
+// File này chỉ đọc mục lục rồi tải file truyện / file tập khi cần.
 
 const FACEBOOK_PAGE_URL = "https://www.facebook.com/profile.php?id=61597436511767";
 
@@ -16,6 +17,34 @@ async function loadStory(storyMeta) {
   const full = await res.json();
   storyCache[storyMeta.id] = full;
   return full;
+}
+
+function episodeLink(storyId, episodeNumber) {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return base + "?story=" + encodeURIComponent(storyId) + "&tap=" + episodeNumber;
+}
+
+function setEpisodeUrl(storyId, episodeNumber) {
+  try {
+    const url = episodeLink(storyId, episodeNumber);
+    window.history.replaceState(null, "", url);
+  } catch (e) {}
+}
+
+async function copyEpisodeLink(storyId, episodeNumber) {
+  const link = episodeLink(storyId, episodeNumber);
+  try {
+    await navigator.clipboard.writeText(link);
+    return true;
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = link;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e2) {}
+    document.body.removeChild(ta);
+    return true;
+  }
 }
 
 function esc(text) {
@@ -91,6 +120,7 @@ function renderReader() {
   if (ep.facebook_url) {
     html += '<p class="fb-link"><a href="' + esc(ep.facebook_url) + '" target="_blank" rel="noopener">Đọc tập này trên Facebook</a></p>';
   }
+  html += '<p class="fb-link"><button class="copy-link-btn" id="copyLinkBtn">Copy link tập này</button> <span id="copyMsg"></span></p>';
   html += "</div>";
   app.innerHTML = html;
 
@@ -102,6 +132,15 @@ function renderReader() {
   }
   if (next && next.status === "published") {
     nextBtn.addEventListener("click", function () { openEpisode(currentStory.id, next.number); });
+  }
+
+  const copyBtn = document.getElementById("copyLinkBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async function () {
+      await copyEpisodeLink(currentStory.id, ep.number);
+      const msg = document.getElementById("copyMsg");
+      if (msg) msg.textContent = "Đã copy link rồi!";
+    });
   }
 
   applyCopyProtection();
@@ -119,8 +158,15 @@ async function openEpisode(storyId, episodeNumber) {
     document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được tập này. Vui lòng tải lại trang.</p>";
     return;
   }
-  currentEpisode = currentStory.episodes.find(function (e) { return e.number === episodeNumber; });
+  try {
+    const res = await fetch(metaEp.file);
+    currentEpisode = await res.json();
+  } catch (e) {
+    document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được tập này. Vui lòng tải lại trang.</p>";
+    return;
+  }
   if (!currentEpisode || currentEpisode.status !== "published") return;
+  setEpisodeUrl(storyId, episodeNumber);
   renderReader();
 }
 
@@ -147,7 +193,16 @@ document.addEventListener("contextmenu", function (e) {
 
 fetch("stories.json")
   .then(function (res) { return res.json(); })
-  .then(function (json) { data = json; renderHome(); })
+  .then(function (json) {
+    data = json;
+    renderHome();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const storyId = params.get("story");
+      const tap = parseInt(params.get("tap"), 10);
+      if (storyId && tap) openEpisode(storyId, tap);
+    } catch (e) {}
+  })
   .catch(function () {
     document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được truyện. Vui lòng tải lại trang.</p>";
   });

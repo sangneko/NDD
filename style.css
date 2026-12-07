@@ -258,3 +258,17 @@ main {
   .episode-list li { flex-wrap: wrap; }
   .episode-list button { flex-basis: 100%; }
 }
+
+.copy-link-btn {
+  background: #c9a25a;
+  color: #122642;
+  border: 1px solid #c9a25a;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-link-btn:hover { background: #e3c07f; }
+#copyMsg { color: #2a7f7f; font-size: 14px; margin-left: 8px; }
