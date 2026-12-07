@@ -63,10 +63,6 @@ function formatDate(iso) {
 }
 
 function renderHome() {
-  try {
-    const baseUrl = window.location.href.split("?")[0].split("#")[0];
-    window.history.replaceState(null, "", baseUrl);
-  } catch (e) {}
   const app = document.getElementById("app");
   let html = "";
   data.stories.forEach(function (story) {
@@ -145,7 +141,13 @@ function renderReader() {
   html += "</div>";
   app.innerHTML = html;
 
-  document.getElementById("backBtn").addEventListener("click", renderHome);
+  document.getElementById("backBtn").addEventListener("click", function () {
+    try {
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      window.history.replaceState(null, "", baseUrl);
+    } catch (e) {}
+    renderHome();
+  });
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
   if (prev && prev.status === "published") {
@@ -233,13 +235,15 @@ fetch("stories.json")
   .then(function (res) { return res.json(); })
   .then(function (json) {
     data = json;
-    renderHome();
+    let deepStory = null;
+    let deepTap = 0;
     try {
       const params = new URLSearchParams(window.location.search);
-      const storyId = params.get("story");
-      const tap = parseInt(params.get("tap"), 10);
-      if (storyId && tap) openEpisode(storyId, tap);
+      deepStory = params.get("story");
+      deepTap = parseInt(params.get("tap"), 10);
     } catch (e) {}
+    renderHome();
+    if (deepStory && deepTap) openEpisode(deepStory, deepTap);
   })
   .catch(function () {
     document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được truyện. Vui lòng tải lại trang.</p>";
