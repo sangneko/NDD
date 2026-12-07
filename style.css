@@ -272,3 +272,19 @@ main {
 }
 .copy-link-btn:hover { background: #e3c07f; }
 #copyMsg { color: #2a7f7f; font-size: 14px; margin-left: 8px; }
+
+.copy-list-btn {
+  background: #c9a25a;
+  color: #122642;
+  border: 1px solid #c9a25a;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.copy-list-btn:hover { background: #e3c07f; }
+#copyMsgTop { color: #2a7f7f; font-size: 14px; margin-left: 8px; }

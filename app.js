@@ -82,6 +82,9 @@ function renderHome() {
         html += '<button disabled>' + "Tập " + ep.number + ": " + esc(ep.title) + "</button>";
         html += '<span class="badge">Sắp ra</span>';
       }
+      if (ep.status === "published") {
+        html += '<button class="copy-list-btn" data-copy-story="' + esc(story.id) + '" data-copy-episode="' + ep.number + '" title="Copy link tập này để gửi cho người khác">Copy link</button>';
+      }
       html += '<span class="episode-date">' + esc(formatDate(ep.date)) + "</span>";
       html += "</li>";
     });
@@ -92,6 +95,18 @@ function renderHome() {
   app.querySelectorAll("button[data-episode]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       openEpisode(btn.getAttribute("data-story"), parseInt(btn.getAttribute("data-episode"), 10));
+    });
+  });
+
+  app.querySelectorAll("button[data-copy-episode]").forEach(function (btn) {
+    btn.addEventListener("click", async function (e) {
+      e.stopPropagation();
+      const storyId = btn.getAttribute("data-copy-story");
+      const epNum = parseInt(btn.getAttribute("data-copy-episode"), 10);
+      await copyEpisodeLink(storyId, epNum);
+      const oldText = btn.textContent;
+      btn.textContent = "Đã copy!";
+      setTimeout(function () { btn.textContent = oldText; }, 2000);
     });
   });
 }
@@ -107,6 +122,7 @@ function renderReader() {
   html += '<button class="back-btn" id="backBtn">← Danh sách tập</button>';
   html += "<h2>Tập " + ep.number + ": " + esc(ep.title) + "</h2>";
   html += '<p class="episode-meta">' + esc(currentStory.title) + " • " + esc(formatDate(ep.date)) + "</p>";
+  html += '<p><button class="copy-link-btn" id="copyLinkBtnTop">Copy link tập này</button> <span id="copyMsgTop"></span></p>';
   html += '<div class="reader-text" id="readerText">';
   ep.paragraphs.forEach(function (p) {
     html += "<p>" + esc(p) + "</p>";
@@ -139,6 +155,14 @@ function renderReader() {
     copyBtn.addEventListener("click", async function () {
       await copyEpisodeLink(currentStory.id, ep.number);
       const msg = document.getElementById("copyMsg");
+      if (msg) msg.textContent = "Đã copy link rồi!";
+    });
+  }
+  const copyBtnTop = document.getElementById("copyLinkBtnTop");
+  if (copyBtnTop) {
+    copyBtnTop.addEventListener("click", async function () {
+      await copyEpisodeLink(currentStory.id, ep.number);
+      const msg = document.getElementById("copyMsgTop");
       if (msg) msg.textContent = "Đã copy link rồi!";
     });
   }
