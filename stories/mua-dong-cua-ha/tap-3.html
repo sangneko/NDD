@@ -17,11 +17,11 @@
 </header>
 <main>
 <div class="reader">
-<button class="back-btn" onclick="location.href='../../'">← Danh sách tập</button>
+<a class="back-btn" href="../../">← Danh sách tập</a>
 <h2>Tập 3: Trang 47</h2>
 <p class="episode-meta">Mùa Đông Của Hạ • 07/12/2026</p>
 <p><button class="copy-link-btn" id="copyLinkBtn">Copy link tập này</button> <span id="copyMsg"></span></p>
-<p><input class="share-link-input" id="shareLinkInput" readonly value=""></p>
+<p><input class="share-link-input" id="shareLinkInput" readonly value="https://sangneko.github.io/NDD/stories/mua-dong-cua-ha/tap-3.html"></p>
 <p class="loading">Tập này sắp ra, quay lại sau nhé.</p>
 <p class="copy-note">Nội dung chỉ để đọc trên trang này, đã tắt sao chép. Đây chỉ là biện pháp chống sao chép cơ bản, không chặn được mọi cách.</p>
 
@@ -33,10 +33,9 @@
 <p><a href="https://www.facebook.com/profile.php?id=61597436511767">Theo dõi trên Facebook</a></p>
 </footer>
 <script>
-document.getElementById("shareLinkInput").value = window.location.href.split("#")[0];
 document.getElementById("shareLinkInput").addEventListener("click", function () { this.select(); });
 document.getElementById("copyLinkBtn").addEventListener("click", async function () {
-  const link = window.location.href.split("#")[0];
+  const link = document.getElementById("shareLinkInput").value;
   try { await navigator.clipboard.writeText(link); }
   catch (e) {
     const ta = document.createElement("textarea"); ta.value = link;

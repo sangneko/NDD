@@ -311,3 +311,15 @@ main {
   font-size: 17px;
 }
 .episode-link:hover { background: #2a7f7f; color: #ffffff; }
+
+a.back-btn { display: inline-block; text-decoration: none; }
+.reader-nav-btn {
+  background: #122642;
+  color: #ffffff;
+  border: 1px solid #c9a25a;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 16px;
+  text-decoration: none;
+}
+.reader-nav-btn:hover { background: #1b3557; }
