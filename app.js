@@ -87,9 +87,9 @@ function renderHome() {
     story.episodes.forEach(function (ep) {
       html += "<li>";
       if (ep.status === "published") {
-        html += '<button data-story="' + esc(story.id) + '" data-episode="' + ep.number + '">'
+        html += '<a class="episode-link" href="stories/' + esc(story.id) + '/tap-' + ep.number + '.html">'
           + "Tập " + ep.number + ": " + esc(ep.title)
-          + "</button>";
+          + "</a>";
       } else {
         html += '<button disabled>' + "Tập " + ep.number + ": " + esc(ep.title) + "</button>";
         html += '<span class="badge">Sắp ra</span>';
@@ -103,12 +103,6 @@ function renderHome() {
     html += "</ul></section>";
   });
   app.innerHTML = html;
-
-  app.querySelectorAll("button[data-episode]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      openEpisode(btn.getAttribute("data-story"), parseInt(btn.getAttribute("data-episode"), 10));
-    });
-  });
 
   app.querySelectorAll("button[data-copy-episode]").forEach(function (btn) {
     btn.addEventListener("click", async function (e) {
