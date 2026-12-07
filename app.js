@@ -1,11 +1,22 @@
-// Tất cả nội dung truyện đều nằm trong stories.json.
-// File này chỉ đọc stories.json rồi hiển thị, không chứa nội dung tập truyện.
+// Cấu trúc mới: stories.json chỉ là mục lục (tên truyện + danh sách tập, không có nội dung).
+// Nội dung từng truyện nằm riêng trong thư mục stories/, mỗi truyện 1 file,
+// trong file đó các tập chia riêng từng mục, không gom chung 1 cục.
+// File này chỉ đọc mục lục rồi tải file truyện khi cần, không chứa nội dung tập truyện.
 
 const FACEBOOK_PAGE_URL = "https://www.facebook.com/profile.php?id=61597436511767";
 
 let data = null;
 let currentStory = null;
 let currentEpisode = null;
+let storyCache = {};
+
+async function loadStory(storyMeta) {
+  if (storyCache[storyMeta.id]) return storyCache[storyMeta.id];
+  const res = await fetch(storyMeta.file);
+  const full = await res.json();
+  storyCache[storyMeta.id] = full;
+  return full;
+}
 
 function esc(text) {
   return String(text)
@@ -97,9 +108,17 @@ function renderReader() {
   window.scrollTo(0, 0);
 }
 
-function openEpisode(storyId, episodeNumber) {
-  currentStory = data.stories.find(function (s) { return s.id === storyId; });
-  if (!currentStory) return;
+async function openEpisode(storyId, episodeNumber) {
+  const storyMeta = data.stories.find(function (s) { return s.id === storyId; });
+  if (!storyMeta) return;
+  const metaEp = storyMeta.episodes.find(function (e) { return e.number === episodeNumber; });
+  if (!metaEp || metaEp.status !== "published") return;
+  try {
+    currentStory = await loadStory(storyMeta);
+  } catch (e) {
+    document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được tập này. Vui lòng tải lại trang.</p>";
+    return;
+  }
   currentEpisode = currentStory.episodes.find(function (e) { return e.number === episodeNumber; });
   if (!currentEpisode || currentEpisode.status !== "published") return;
   renderReader();

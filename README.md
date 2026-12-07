@@ -5,17 +5,17 @@ Truyện dài “Mùa Đông Của Hạ”, mỗi tối 20h30 một tập, đọ
 
 ## Các file
 
-- `index.html` — trang chính
+- `index.html` — file hiển thị ở ngoài, trang chính
 - `style.css` — giao diện (nền xanh đậm, chữ trắng, điểm vàng)
-- `app.js` — đọc `stories.json` rồi hiển thị, không chứa nội dung truyện
-- `stories.json` — **toàn bộ nội dung truyện nằm ở đây, chỉ 1 file này thôi**
+- `app.js` — đọc mục lục rồi tải file truyện khi cần, không chứa nội dung truyện
+- `stories.json` — mục lục thôi: tên truyện + danh sách tập (số tập, tên tập, ngày, link Facebook), không có nội dung truyện
+- `stories/` — thư mục riêng chứa các file truyện, mỗi truyện 1 file
+  - `stories/mua-dong-cua-ha.json` — truyện “Mùa Đông Của Hạ”, trong đó các tập chia riêng từng mục, mỗi tập có `paragraphs` riêng, không gom chung 1 cục
 - `.nojekyll` — để GitHub Pages không bỏ qua file
 
 ## Thêm tập mới / thêm truyện mới
 
-Chỉ sửa `stories.json`, không cần sửa file nào khác.
-
-Thêm một tập mới vào cuối danh sách `episodes` của truyện đó:
+Thêm một tập mới: mở file truyện trong `stories/`, thêm một mục mới vào cuối danh sách `episodes` của truyện đó:
 
 ```json
 {
@@ -31,13 +31,16 @@ Thêm một tập mới vào cuối danh sách `episodes` của truyện đó:
 }
 ```
 
+Rồi thêm mục tương tự (không có `paragraphs`) vào danh sách `episodes` trong `stories.json` để trang chủ hiện tập đó.
+
 Muốn tập chưa đăng thì để `"status": "coming_soon"` và `"paragraphs": []`,
 trang sẽ hiện “Sắp ra” và chưa cho đọc.
 
-Thêm một truyện khác thì thêm một mục mới vào danh sách `stories`,
-với `id` riêng, `title`, `description` và `episodes` như trên.
+Thêm một truyện khác: tạo 1 file mới trong `stories/`, ví dụ `stories/ten-truyen-moi.json`,
+với `id`, `title`, `description` và `episodes` như trên, rồi thêm 1 mục vào `stories.json`
+trỏ tới file đó qua trường `"file"`.
 
-Lưu ý: giữ nguyên cấu trúc, đừng đổi tên các trường trong `stories.json`.
+Lưu ý: giữ nguyên cấu trúc, đừng đổi tên các trường.
 
 ## Bật GitHub Pages
 
