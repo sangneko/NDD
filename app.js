@@ -191,8 +191,13 @@ async function openEpisode(storyId, episodeNumber) {
     document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được tập này. Vui lòng tải lại trang.</p>";
     return;
   }
+  // File của tập nằm trong file mục lục của truyện (currentStory), không nằm trong stories.json.
+  // stories.json chỉ có number/title/date/status, nên lấy file từ currentStory.episodes.
+  const storyEp = currentStory.episodes.find(function (e) { return e.number === episodeNumber; });
+  const epFile = (storyEp && storyEp.file) || ("stories/" + storyId + "/tap-" + episodeNumber + ".json");
   try {
-    const res = await fetch(metaEp.file);
+    const res = await fetch(epFile);
+    if (!res.ok) throw new Error("HTTP " + res.status);
     currentEpisode = await res.json();
   } catch (e) {
     document.getElementById("app").innerHTML = "<p class=\"loading\">Không tải được tập này. Vui lòng tải lại trang.</p>";
