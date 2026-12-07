@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tập 3: Trang 47 — Những Đêm Đông</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Những Đêm Đông</h1>
+<p class="subtitle">Truyện dài Mùa Đông Của Hạ, mỗi tối 20h30 một tập, đọc miễn phí.</p>
+<p class="header-links"><a href="https://www.facebook.com/profile.php?id=61597436511767">Page Facebook Những Đêm Đông</a></p>
+</header>
+<main>
+<div class="reader">
+<button class="back-btn" onclick="location.href='../../'">← Danh sách tập</button>
+<h2>Tập 3: Trang 47</h2>
+<p class="episode-meta">Mùa Đông Của Hạ • 07/12/2026</p>
+<p><button class="copy-link-btn" id="copyLinkBtn">Copy link tập này</button> <span id="copyMsg"></span></p>
+<p><input class="share-link-input" id="shareLinkInput" readonly value=""></p>
+<p class="loading">Tập này sắp ra, quay lại sau nhé.</p>
+<p class="copy-note">Nội dung chỉ để đọc trên trang này, đã tắt sao chép. Đây chỉ là biện pháp chống sao chép cơ bản, không chặn được mọi cách.</p>
+
+
+</div>
+</main>
+<footer class="site-footer">
+<p>Những Đêm Đông — đọc miễn phí, mỗi tối 20h30 một tập mới.</p>
+<p><a href="https://www.facebook.com/profile.php?id=61597436511767">Theo dõi trên Facebook</a></p>
+</footer>
+<script>
+document.getElementById("shareLinkInput").value = window.location.href.split("#")[0];
+document.getElementById("shareLinkInput").addEventListener("click", function () { this.select(); });
+document.getElementById("copyLinkBtn").addEventListener("click", async function () {
+  const link = window.location.href.split("#")[0];
+  try { await navigator.clipboard.writeText(link); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = link;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e2) {}
+    document.body.removeChild(ta);
+  }
+  document.getElementById("copyMsg").textContent = "Đã copy link rồi!";
+});
+var reader = document.getElementById("readerText");
+if (reader) {
+  ["contextmenu","copy","cut","dragstart","selectstart"].forEach(function (ev) {
+    reader.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+}
+</script>
+</body>
+</html>

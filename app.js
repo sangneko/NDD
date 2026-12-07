@@ -20,8 +20,12 @@ async function loadStory(storyMeta) {
 }
 
 function episodeLink(storyId, episodeNumber) {
-  const base = window.location.href.split("?")[0].split("#")[0];
-  return base + "?story=" + encodeURIComponent(storyId) + "&tap=" + episodeNumber;
+  // Link thật của từng tập là 1 trang riêng, không phải link ?story=&tap=
+  // nên mở link này không bao giờ bị nhảy về trang ngoài nữa.
+  let dir = window.location.href.split("?")[0].split("#")[0];
+  dir = dir.replace(/index\.html$/, "");
+  if (dir.charAt(dir.length - 1) !== "/") dir += "/";
+  return dir + "stories/" + encodeURIComponent(storyId) + "/tap-" + episodeNumber + ".html";
 }
 
 function setEpisodeUrl(storyId, episodeNumber) {
