@@ -63,6 +63,10 @@ function formatDate(iso) {
 }
 
 function renderHome() {
+  try {
+    const baseUrl = window.location.href.split("?")[0].split("#")[0];
+    window.history.replaceState(null, "", baseUrl);
+  } catch (e) {}
   const app = document.getElementById("app");
   let html = "";
   data.stories.forEach(function (story) {
@@ -123,6 +127,7 @@ function renderReader() {
   html += "<h2>Tập " + ep.number + ": " + esc(ep.title) + "</h2>";
   html += '<p class="episode-meta">' + esc(currentStory.title) + " • " + esc(formatDate(ep.date)) + "</p>";
   html += '<p><button class="copy-link-btn" id="copyLinkBtnTop">Copy link tập này</button> <span id="copyMsgTop"></span></p>';
+  html += '<p><input class="share-link-input" id="shareLinkInput" readonly value="' + esc(episodeLink(currentStory.id, ep.number)) + '"></p>';
   html += '<div class="reader-text" id="readerText">';
   ep.paragraphs.forEach(function (p) {
     html += "<p>" + esc(p) + "</p>";
@@ -157,6 +162,10 @@ function renderReader() {
       const msg = document.getElementById("copyMsg");
       if (msg) msg.textContent = "Đã copy link rồi!";
     });
+  }
+  const shareInput = document.getElementById("shareLinkInput");
+  if (shareInput) {
+    shareInput.addEventListener("click", function () { shareInput.select(); });
   }
   const copyBtnTop = document.getElementById("copyLinkBtnTop");
   if (copyBtnTop) {

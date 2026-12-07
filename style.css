@@ -288,3 +288,15 @@ main {
 }
 .copy-list-btn:hover { background: #e3c07f; }
 #copyMsgTop { color: #2a7f7f; font-size: 14px; margin-left: 8px; }
+
+.share-link-input {
+  width: 100%;
+  max-width: 560px;
+  padding: 8px 10px;
+  border: 1px solid #c9a25a;
+  border-radius: 6px;
+  background: #fdf6e9;
+  color: #22303f;
+  font-family: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+}
