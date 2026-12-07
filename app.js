@@ -87,7 +87,7 @@ function renderHome() {
     story.episodes.forEach(function (ep) {
       html += "<li>";
       if (ep.status === "published") {
-        html += '<a class="episode-link" href="stories/' + esc(story.id) + '/tap-' + ep.number + '.html">'
+        html += '<a class="episode-link" style="display:inline-block;background:#24466e;color:#ffffff;text-decoration:none;border-radius:6px;padding:10px 16px;font-size:17px;" href="stories/' + esc(story.id) + '/tap-' + ep.number + '.html">'
           + "Tập " + ep.number + ": " + esc(ep.title)
           + "</a>";
       } else {
