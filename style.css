@@ -1,35 +1,90 @@
+/* Những Đêm Đông — giao diện đơn giản, tông đông: xanh navy, vàng ấm, xanh teal, xanh tuyết */
+:root {
+  --navy: #122642;
+  --navy-deep: #0e1f36;
+  --navy-2: #1b3557;
+  --navy-3: #24466e;
+  --gold: #c9a25a;
+  --gold-light: #e3c07f;
+  --gold-deep: #a8823f;
+  --teal: #2a7f7f;
+  --teal-light: #3aa3a3;
+  --teal-deep: #1f6060;
+  --snow: #9fb2c8;
+  --snow-light: #d8e2ee;
+  --cream: #fdf6e9;
+  --cream-2: #f7ead0;
+  --ink: #22303f;
+  --ink-soft: #4a5a6a;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #122642;
+  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 32%, #14304e 100%);
+  background-attachment: fixed;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.7;
 }
 
-a { color: #c9a25a; }
+h1, h2, h3 {
+  font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+}
+
+a { color: var(--gold-light); }
+a:hover { color: var(--teal-light); }
 
 .site-header {
   text-align: center;
-  padding: 48px 20px 32px;
-  border-bottom: 1px solid #c9a25a;
+  padding: 56px 20px 36px;
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 48%, #16424a 78%, var(--teal-deep) 100%);
+  border-bottom: 3px solid var(--gold);
 }
 
 .site-header h1 {
   margin: 0 0 8px;
-  font-size: 42px;
-  font-weight: normal;
+  font-size: 44px;
+  font-weight: 600;
   letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.site-header h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: var(--gold);
+  border-radius: 2px;
 }
 
 .subtitle {
   margin: 0;
-  color: #d8e2ee;
+  color: var(--snow-light);
   font-size: 17px;
 }
 
-.header-links { margin: 16px 0 0; font-size: 15px; }
+.header-links { margin: 20px 0 0; font-size: 15px; }
+
+.header-links a {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid var(--teal-light);
+  border-radius: 999px;
+  color: #eaf6f6;
+  text-decoration: none;
+  background: rgba(42, 127, 127, 0.25);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.header-links a:hover {
+  background: var(--teal);
+  border-color: var(--teal-light);
+  color: #ffffff;
+}
 
 main {
   max-width: 760px;
@@ -37,24 +92,26 @@ main {
   padding: 28px 20px 48px;
 }
 
-.loading { text-align: center; color: #d8e2ee; }
+.loading { text-align: center; color: var(--snow-light); }
 
 .story-card {
-  background: #1b3557;
+  background: linear-gradient(160deg, var(--navy-2) 0%, #1e3f66 100%);
   border: 1px solid #2c4a6e;
-  border-radius: 8px;
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
 
 .story-card h2 {
   margin: 0 0 8px;
   font-size: 28px;
-  font-weight: normal;
+  font-weight: 600;
   color: #ffffff;
 }
 
-.story-card p { margin: 0 0 16px; color: #d8e2ee; }
+.story-card p { margin: 0 0 16px; color: var(--snow-light); }
 
 .episode-list { list-style: none; margin: 0; padding: 0; }
 
@@ -63,31 +120,53 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 12px 4px;
+  padding: 10px 4px;
   border-top: 1px solid #2c4a6e;
 }
 
 .episode-list button {
-  background: none;
-  border: none;
+  background: var(--navy-3);
+  border: 1px solid #35597f;
+  border-radius: 8px;
   color: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 17px;
+  font-family: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
-  padding: 0;
+  padding: 10px 14px;
+  flex: 1;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.episode-list button:hover { color: #c9a25a; }
+.episode-list button:hover {
+  background: var(--teal);
+  border-color: var(--teal-light);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
 
-.episode-date { color: #9fb2c8; font-size: 14px; white-space: nowrap; }
+.episode-list button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
-.episode-list button:disabled { color: #7a8aa0; cursor: default; }
+.episode-date { color: var(--snow); font-size: 14px; white-space: nowrap; }
+
+.episode-list button:disabled {
+  background: transparent;
+  border-color: transparent;
+  color: #7a8aa0;
+  cursor: default;
+  transform: none;
+}
 
 .badge {
   font-size: 12px;
-  color: #c9a25a;
-  border: 1px solid #c9a25a;
+  font-weight: 600;
+  color: #0e1f36;
+  background: var(--gold-light);
+  border: 1px solid var(--gold);
   border-radius: 20px;
   padding: 2px 10px;
   white-space: nowrap;
@@ -95,17 +174,21 @@ main {
 
 .reader h2 {
   font-size: 28px;
-  font-weight: normal;
+  font-weight: 600;
   margin: 0 0 4px;
+  color: #ffffff;
 }
 
-.reader .episode-meta { color: #9fb2c8; margin: 0 0 20px; }
+.reader .episode-meta { color: var(--teal-light); margin: 0 0 20px; font-weight: 500; }
 
+/* Phần đọc: nền kem ấm, chữ đậm — dễ đọc, vẫn giữ chống sao chép */
 .reader-text {
-  background: #1b3557;
-  border: 1px solid #2c4a6e;
-  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
   padding: 28px 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -114,7 +197,7 @@ main {
 .reader-text p:last-child { margin-bottom: 0; }
 
 .copy-note {
-  color: #9fb2c8;
+  color: var(--snow);
   font-size: 14px;
   text-align: center;
   margin: 16px 0 24px;
@@ -128,17 +211,29 @@ main {
 }
 
 .reader-nav button, .back-btn {
-  background: #122642;
+  background: var(--navy-2);
   color: #ffffff;
-  border: 1px solid #c9a25a;
-  border-radius: 6px;
+  border: 1px solid var(--teal-light);
+  border-radius: 8px;
   padding: 10px 18px;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.reader-nav button:hover, .back-btn:hover { background: #1b3557; }
+.reader-nav button:hover, .back-btn:hover { background: var(--teal); border-color: var(--teal-light); }
+
+#nextBtn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #122642;
+  font-weight: 600;
+}
+
+#nextBtn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
 .reader-nav button:disabled { opacity: 0.4; cursor: default; }
 
 .back-btn { margin-bottom: 20px; }
@@ -148,13 +243,18 @@ main {
 .site-footer {
   text-align: center;
   padding: 24px 20px 32px;
-  border-top: 1px solid #2c4a6e;
-  color: #9fb2c8;
+  border-top: 3px solid var(--gold);
+  background: linear-gradient(180deg, transparent, rgba(42, 127, 127, 0.18));
+  color: var(--snow);
   font-size: 14px;
 }
 
+.site-footer a { color: var(--gold-light); }
+
 @media (max-width: 600px) {
+  .site-header { padding: 40px 16px 28px; }
   .site-header h1 { font-size: 32px; }
   .reader-text { padding: 20px 16px; }
   .episode-list li { flex-wrap: wrap; }
+  .episode-list button { flex-basis: 100%; }
 }
